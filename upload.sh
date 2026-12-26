@@ -20,3 +20,5 @@ else
     echo "Upload failed!"
     exit 1
 fi
+# Upload script test
+
