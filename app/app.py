@@ -1,7 +1,9 @@
 from flask import Flask, render_template, request
 import sqlite3
 from datetime import date
+
 app = Flask(__name__)
+
 
 def search_word(word):
     conn = sqlite3.connect('database.db')
@@ -17,6 +19,7 @@ def search_word(word):
 
     return result[0] if result else None
 
+
 def get_word_of_day():
     conn = sqlite3.connect('database.db')
     cursor = conn.cursor()
@@ -30,6 +33,8 @@ def get_word_of_day():
 
     index = date.today().toordinal() % len(words)
     return words[index]
+
+
 @app.route('/', methods=['GET', 'POST'])
 def home():
     result = None
@@ -51,8 +56,8 @@ def home():
         'index.html',
         result=result,
         message=message,
-word_of_day=get_word_of_day()
-)  
+        word_of_day=get_word_of_day()
+    )
 
 
 if __name__ == '__main__':

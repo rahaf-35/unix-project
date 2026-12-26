@@ -2,4 +2,4 @@ venv/
 app/venv/
 __pycache__/
 *.pyc
-push.sh.save
+*.save
