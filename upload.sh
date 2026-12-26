@@ -13,7 +13,7 @@ if ! git commit -m "Update project"; then
     echo "Commit failed!"
     exit 1
 fi
-
+git pull --rebase origin master || exit 1
 if git push origin master; then
     echo "Upload completed successfully!"
 else
